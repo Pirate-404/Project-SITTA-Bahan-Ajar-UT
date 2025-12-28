@@ -1,0 +1,8 @@
+<script type="text/x-template" id="tpl-status">
+    <span class="status-badge" :class="statusClass">
+        <span v-if="status === 'aman'" class="status-icon">✓</span>
+        <span v-else-if="status === 'menipis'" class="status-icon">⚠</span>
+        <span v-else class="status-icon">✗</span>
+        {{ statusText }}
+    </span>
+</script>

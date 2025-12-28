@@ -1,0 +1,23 @@
+<script type="text/x-template" id="tpl-modal">
+    <div class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">{{ modalData.title }}</h3>
+                <button class="modal-close" @click="$emit('close')">×</button>
+            </div>
+            
+            <div class="modal-body">
+                <p>{{ modalData.message }}</p>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-outline" @click="$emit('close')">
+                    {{ modalData.cancelText || 'Batal nih' }}
+                </button>
+                <button class="btn btn-danger" @click="$emit('confirm', modalData.type, modalData.data)">
+                    {{ modalData.confirmText || 'Konfirmasi ye' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</script>

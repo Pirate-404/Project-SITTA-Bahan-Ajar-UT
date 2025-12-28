@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 3-vue-UT</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+</head>
+<body>
+    <div id="app">
+        <header class="app-header">
+        <img src="https://upload.wikimedia.org/wikipedia/id/thumb/c/c3/Logo_Universitas_Terbuka.svg/120px-Logo_Universitas_Terbuka.svg.png?20231123165034">
+            <h1>Sistem Pemesanan Bahan Ajar</h1>   
+        </header>
+        
+        <nav class="app-nav">
+            <button 
+                class="nav-btn" 
+                :class="{ active: activeTab === 'stok' }"
+                @click="activeTab = 'stok'">
+                Stok Bahan Ajar
+            </button>
+            <button 
+                class="nav-btn" 
+                :class="{ active: activeTab === 'order' }"
+                @click="activeTab = 'order'">
+                Pemesanan
+            </button>
+            <button 
+                class="nav-btn" 
+                :class="{ active: activeTab === 'tracking' }"
+                @click="activeTab = 'tracking'">
+                Tracking Delivery Order
+            </button>
+        </nav>
+        
+        <main class="app-main">
+            <div v-if="activeTab === 'stok'">
+                <ba-stock-table 
+                    :stok-data="stokData"
+                    :upbjj-list="upbjjList"
+                    :kategori-list="kategoriList"
+                    @update-stok="handleUpdateStok"
+                    @delete-stok="handleDeleteStok"
+                    @add-stok="handleAddStok">
+                </ba-stock-table>
+            </div>
+            
+            <div v-if="activeTab === 'order'">
+                <order-form
+                    :paket-data="paketData"
+                    :upbjj-list="upbjjList"
+                    :pengiriman-list="pengirimanList"
+                    @submit-order="handleSubmitOrder">
+                </order-form>
+            </div>
+            
+            <div v-if="activeTab === 'tracking'">
+                <do-tracking
+                    :tracking-data="trackingData"
+                    :paket-data="paketData"
+                    @add-tracking="handleAddTracking"
+                    @update-tracking="handleUpdateTracking">
+                </do-tracking>
+            </div>
+        </main>
+        
+        <app-modal
+            v-if="showModal"
+            :modal-data="modalData"
+            @close="showModal = false"
+            @confirm="handleModalConfirm">
+        </app-modal>
+    </div>
+
+    <!-- Template Components -->
+    <script type="text/x-template" id="tpl-stock">
+        <!-- Template akan diisi di file terpisah -->
+    </script>
+    
+    <script type="text/x-template" id="tpl-order">
+    
+    </script>
+    
+    <script type="text/x-template" id="tpl-tracking">
+        
+    </script>
+    
+    <script type="text/x-template" id="tpl-status">
+        
+    </script>
+    
+    <script type="text/x-template" id="tpl-modal">
+        
+    </script>
+
+    <script src="js/services/api.js"></script>
+    <script src="js/components/status-badge.js"></script>
+    <script src="js/components/stock-table.js"></script>
+    <script src="js/components/order-form.js"></script>
+    <script src="js/components/do-tracking.js"></script>
+    <script src="js/components/app-modal.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
